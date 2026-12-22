@@ -3,31 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#062b45">
+  <meta name="theme-color" content="#071d32">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FuelTrack">
-  <title>FuelTrack</title>
+  <meta name="description" content="FuelTrack — centralised fuel operations, approvals and fleet visibility.">
+  <title>FuelTrack | Fleet & Fuel Operations</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="512x512" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <style>
-    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(145deg,#061b31,#063c52 55%,#071a2c)}
-    body{min-height:100svh;display:grid;place-items:center;padding:28px 20px env(safe-area-inset-bottom)}
-    main{width:min(100%,420px);text-align:center;padding:34px 24px 30px;border:1px solid rgba(255,255,255,.14);border-radius:28px;background:rgba(255,255,255,.07);box-shadow:0 24px 70px rgba(0,0,0,.28)}
-    img{width:164px;height:164px;object-fit:cover;border-radius:30px;box-shadow:0 12px 35px rgba(0,0,0,.3)}
-    h1{font-size:30px;letter-spacing:.3px;margin:22px 0 8px}p{color:#c8dce7;line-height:1.5;margin:0 0 28px}
-    a{display:block;text-decoration:none;background:linear-gradient(90deg,#12c879,#00a7a8);color:#042b35;font-weight:750;font-size:17px;padding:17px 22px;border-radius:16px;box-shadow:0 10px 25px rgba(0,190,145,.2)}
-    .hint{font-size:12px;color:#9db9c8;margin-top:20px;margin-bottom:0}
+    :root{color-scheme:dark;--bg:#071d32;--panel:rgba(12,43,66,.82);--line:rgba(172,213,231,.15);--muted:#a9c1d0;--mint:#27dfa0;--cyan:#36c9d4}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg)}
+    body{margin:0;min-height:100svh;padding:26px 18px calc(24px + env(safe-area-inset-bottom));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4fbff;background:radial-gradient(ellipse at 50% -15%,#15506b 0,transparent 48%),linear-gradient(155deg,#061729,#082b43 58%,#061a2b);display:flex;align-items:center;justify-content:center}
+    .shell{width:min(100%,760px)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 22px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+    .brand img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;margin-top:3px}
+    .version{border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:#c8e6f1;font-size:11px;font-weight:750;letter-spacing:.5px;white-space:nowrap}
+    main{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(17,58,82,.94),rgba(7,30,49,.96));padding:clamp(25px,6vw,52px);box-shadow:0 28px 90px rgba(0,0,0,.32)}
+    main:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;right:-130px;top:-150px;background:rgba(39,223,160,.09);filter:blur(3px);pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#9eeed0;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px rgba(39,223,160,.8)}
+    h1{font-size:clamp(32px,6vw,52px);line-height:1.04;letter-spacing:-1.8px;margin:19px 0 13px;max-width:570px}
+    .lead{max-width:540px;color:#bfd2df;font-size:16px;line-height:1.65;margin:0}
+    .launch{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:30px 0 0;padding:18px 22px;border-radius:15px;background:linear-gradient(100deg,var(--mint),var(--cyan));color:#052b35;text-decoration:none;font-size:16px;font-weight:850;box-shadow:0 12px 32px rgba(17,207,163,.18);transition:transform .18s ease,filter .18s ease}
+    .launch:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .launch:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    .arrow{font-size:20px;line-height:1}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:30px}
+    .tile{border:1px solid var(--line);border-radius:15px;padding:15px 14px;background:rgba(4,22,38,.28)}
+    .tile strong{display:block;font-size:13px;margin-bottom:5px}
+    .tile span{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+    footer{display:flex;justify-content:space-between;gap:12px;margin:17px 5px 0;color:#829eaf;font-size:11px;line-height:1.5}
+    @media(max-width:560px){body{padding:18px 13px calc(18px + env(safe-area-inset-bottom))}.grid{grid-template-columns:1fr}.tile{display:flex;align-items:center;gap:12px}.tile strong{min-width:115px;margin:0}.version{font-size:10px;padding:7px 9px}footer{flex-direction:column;gap:3px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <main>
-    <img src="apple-touch-icon.png" alt="FuelTrack logo">
-    <h1>FuelTrack</h1>
-    <p>Fuel management, made simple.</p>
-    <a href="https://script.google.com/macros/s/AKfycbxZtno8NhnvqBp6cyvvi0kPLnUMwvub-Na8PixAGkXty3Imb5swynqV27ZW2vXWsueq/exec">Open FuelTrack</a>
-    <p class="hint">Add this page to your iPhone Home Screen for your FuelTrack shortcut.</p>
-  </main>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <img src="apple-touch-icon.png" alt="">
+        <div>FuelTrack<small>Fleet &amp; fuel operations</small></div>
+      </div>
+      <div class="version">V8.10 · SUPER ADMIN</div>
+    </header>
+    <main>
+      <div class="eyebrow"><span class="dot"></span> Operations portal</div>
+      <h1>Fuel operations.<br>Under control.</h1>
+      <p class="lead">A central workspace for fuel requests, management approvals, vehicle activity, payments and fleet oversight.</p>
+      <a class="launch" href="https://script.google.com/macros/s/AKfycbxZtno8NhnvqBp6cyvvi0kPLnUMwvub-Na8PixAGkXty3Imb5swynqV27ZW2vXWsueq/exec">
+        <span>Open FuelTrack</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <section class="grid" aria-label="FuelTrack capabilities">
+        <div class="tile"><strong>Fuel control</strong><span>Requests, approvals and fuel issue records.</span></div>
+        <div class="tile"><strong>Fleet visibility</strong><span>Vehicle activity, mileage and maintenance history.</span></div>
+        <div class="tile"><strong>Management insight</strong><span>Company oversight, reports and audit visibility.</span></div>
+      </section>
+    </main>
+    <footer><span>Authorised staff access only.</span><span>Tip: Add this page to your Home Screen for quick access.</span></footer>
+  </div>
 </body>
 </html>
